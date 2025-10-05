@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>[PBC] Listagem de Membros</title>
+   <link rel="icon" href="https://www.habbo.com.br/habbo-imaging/badge/b08104s36044s22014s79013s80015cace494c05411afb7d7721ea8513a493.gif" />
+    <link rel="stylesheet" href="css.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css" rel="stylesheet">
+<style>
+/* ======== SCROLLBAR ======== */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #7a0000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9b1616;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2e0000;
+}
+
+/* ======== ESTILO GERAL ======== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+/* ======== BANNER ======== */
+.banner {
+  width: 100%;
+  height: 230px;
+  background: url('https://i.imgur.com/FwDktcp.jpeg') center/cover no-repeat;
+  border-bottom: 5px solid #7a0000;
+}
+
+/* ======== TÍTULO PRINCIPAL ======== */
+h1 {
+  text-align: center;
+  margin: 30px 0 10px;
+  font-size: 28px;
+  color: #7a0000;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ======== SEÇÕES ======== */
+.section {
+  background-color: #fff;
+  margin: 25px auto;
+  padding: 20px;
+  border-radius: 15px;
+  width: 85%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #7a0000;
+}
+
+.section h2 {
+  color: #7a0000;
+  margin-top: 0;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section h2 span {
+  font-size: 14px;
+  color: #444;
+}
+
+.section p.desc {
+  color: #555;
+  margin-top: 5px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* ======== CARDS ======== */
+.card {
+  background-color: #f7f7f7;
+  border-radius: 12px;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.card img {
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.card .info {
+  display: flex;
+  flex-direction: column;
+}
+
+.card .info span.name {
+  font-weight: 600;
+  color: #222;
+}
+
+.card .info span.details {
+  font-size: 12px;
+  color: #666;
+}
+
+/* ======== SUBSEÇÕES ======== */
+.subsection {
+  margin-top: 15px;
+  padding: 10px 15px;
+  border-left: 3px solid #ccc;
+  border-radius: 10px;
+  background-color: #fafafa;
+}
+
+.subsection h3 {
+  margin: 0 0 10px;
+  color: #7a0000;
+  font-size: 16px;
+}
+
+/* ======== SPOILERS ======== */
+.spoilers-section {
+  margin: 40px auto;
+  width: 85%;
+}
+
+.spoiler {
+  background-color: #fff;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-left: 6px solid #7a0000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.spoiler summary {
+  font-weight: 600;
+  background-color: #f7f7f7;
+  padding: 12px 15px;
+  cursor: pointer;
+  color: #7a0000;
+  list-style: none;
+}
+
+.spoiler summary::-webkit-details-marker {
+  display: none;
+}
+
+.spoiler-content {
+  padding: 12px 15px;
+  background-color: #fff;
+  color: #333;
+  font-size: 13px;
+}
+
+.licencas-list p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #444;
+}
+
+/* ======== TAGS ======== */
+.tags {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Cores por TAG */
+.tags.RL { background-color: #3498db; }  /* Retorno de licença - azul */
+.tags.ADV { background-color: #e74c3c; } /* Advertência - vermelho */
+.tags.E { background-color: #f39c12; }   /* Estágio - laranja */
+.tags.R { background-color: #8e44ad; }   /* Rebaixamento - roxo */
+.tags.O { background-color: #2ecc71; }   /* Observação - verde */
+.tags.L { background-color: #95a5a6; }   /* Licença - cinza */
+</style>
+
+</head>
+<body>
+
+<!-- Banner -->
+<div class="banner"></div>
+<h1>Listagem de Membros</h1>
+
+<!-- SEÇÕES FIXAS -->
+<div id="listagem">
+
+  <!-- Líder -->
+  <div class="section" id="sec-Líder">
+    <h2>Líder <span>[00/01]</span></h2>
+    <p class="desc">Responsável pela liderança geral da companhia, decisões estratégicas e supervisão das atividades.</p>
+  </div>
+
+  <!-- Vice-Líder -->
+  <div class="section" id="sec-Vice-Líder">
+    <h2>Vice-Líder <span>[00/02]</span></h2>
+    <p class="desc">Auxilia a liderança principal, garantindo que as metas e projetos sejam executados corretamente.</p>
+  </div>
+
+  <!-- Supervisor -->
+  <div class="section" id="sec-Supervisor">
+    <h2>Supervisor <span>[00/01]</span></h2>
+    <p class="desc">Responsáveis por coordenar as equipes, garantindo o andamento das operações diárias.</p>
+  </div>
+
+  <!-- Ministérios -->
+  <div class="section" id="sec-Ministério">
+    <h2>Ministérios <span>[00/06]</span></h2>
+    <p class="desc">Setor responsável por orientar, treinar e supervisionar as equipes internas da companhia.</p>
+
+    <!-- Subseções -->
+    <div class="subsection" id="sub-Ministério_da_Atualização">
+      <h3>Ministério da Atualização</h3>
+    </div>
+    <div class="subsection" id="sub-Ministério_da_Contabilidade">
+      <h3>Ministério da Contabilidade</h3>
+    </div>
+    <div class="subsection" id="sub-Ministério_da_Administração">
+      <h3>Ministério da Administração</h3>
+    </div>
+  </div>
+
+  <!-- Graduadores -->
+  <div class="section" id="sec-Graduador">
+    <h2>Graduadores <span>[00/08]</span></h2>
+    <p class="desc">Responsáveis por acompanhar e aplicar as graduações dos membros, mantendo o padrão de qualidade.</p>
+  </div>
+
+  <!-- Treinadores -->
+  <div class="section" id="sec-Treinador">
+    <h2>Treinadores <span>[00/20]</span></h2>
+    <p class="desc">Encarregados de ministrar os treinamentos dos novos integrantes e reforçar o aprendizado contínuo.</p>
+  </div>
+
+</div>
+
+<<div class="spoilers-section">
+  <!-- LEGENDA -->
+  <details class="spoiler">
+    <summary>📘 LEGENDAS</summary>
+    <div class="spoiler-content">
+      <p><span class="tags L">[L]</span> - Membro em licença de serviço.</p>
+      <p><span class="tags CE">[CE]</span> - Isento por nova entrada na companhia (uma semana sem metas).</p>
+      <p><span class="tags E">[E]</span> - Em período de estágio.</p>
+      <p><span class="tags O">[O]</span> - Membro em observação (advertência leve).</p>
+      <p><span class="tags ADV">[1 ADV]</span> - Membro com uma advertência formal.</p>
+      <p><span class="tags R">[R]</span> - Membro que sofreu rebaixamento interno.</p>
+    </div>
+  </details>
+
+  <!-- LICENÇAS -->
+  <details class="spoiler">
+    <summary>🗂️ LICENÇAS</summary>
+    <div class="spoiler-content">
+      <p><i>Os membros listados abaixo encontram-se em licença:</i></p>
+      <div class="licencas-list" id="licencas">
+        <!-- JS preencherá -->
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- POP-UP DE ABERTURA -->
+<div id="popup" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+">
+  <div style="
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: popupIn 0.5s ease;
+  ">
+    <div style="
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 15px;
+      border: 3px solid #7a0000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+    ">
+      <img src="http://www.habbo.com.br/habbo-imaging/avatarimage?&user=i,t&action=std&direction=3&head_direction=3&img_format=png&gesture=sml&headonly=0&size=l" 
+           alt="i,t" style="width: 100%; height: auto;">
+    </div>
+    <p style="font-size: 16px; color: #333; font-weight: 600;">Sistema desenvolvido por i,t</p>
+  </div>
+</div>
+
+<script>
+// Quando a página carregar, desaparece o pop-up após 3 segundos
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const popup = document.getElementById('popup');
+    if(popup){
+      popup.style.transition = 'opacity 0.5s';
+      popup.style.opacity = '0';
+      setTimeout(()=> popup.remove(), 500);
+    }
+  }, 3000); // tempo em milissegundos (3s)
+});
+</script>
+
+<style>
+@keyframes popupIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<!-- JS -->
+<script>
+const cargosComAvatar = ["Líder","Vice-Líder","Supervisor"];
+const subMinisterios = ["Ministério da Atualização","Ministério da Contabilidade","Ministério da Administração"];
+
+function formatDatePTBR(date) {
+  if (!date) return "";
+  const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const d = new Date(date);
+  const dia = ("0" + d.getDate()).slice(-2);
+  const mes = meses[d.getMonth()];
+  const ano = d.getFullYear();
+  return `${dia} ${mes} ${ano}`;
+}
+
+fetch("https://script.google.com/macros/s/AKfycbzelrNMq593ThL1ErDEQsf0CnNAe-ZXkF_j5T-nJ5EeQvhZRFQlF01HPXmtEiwMnk0Z/exec")
+.then(res => res.json())
+.then(data => {
+  const licencasList = document.getElementById("licencas");
+
+  data.forEach(mem => {
+    let card = document.createElement("div");
+    card.className = "card";
+
+    // Monta as TAGs
+    let tagsHTML = mem.status ? mem.status.split(" ").map(tag => `<span class="tags ${tag.replace(/\[|\]/g,'')}">${tag}</span>`).join(" ") : "";
+
+    // Avatar somente para cargos específicos
+    if(cargosComAvatar.includes(mem.cargo) || subMinisterios.includes(mem.cargo)){
+      card.innerHTML = `<img src="http://www.habbo.com.br/habbo-imaging/avatarimage?&user=${mem.nick}&action=std&direction=3&head_direction=3&img_format=png&gesture=sml&headonly=0&size=l" alt="${mem.nick}">
+        <div class="info">
+          <span class="name">${mem.nick}</span>
+          <span class="details">Entrada: ${mem.entrada} ${tagsHTML}</span>
+        </div>`;
+    } else {
+      card.innerHTML = `<div class="info">
+          <span class="name">${mem.nick}</span>
+          <span class="details">Entrada: ${mem.entrada} ${tagsHTML}</span>
+        </div>`;
+    }
+
+    // Adiciona na seção/subseção correta
+    if(mem.cargo.startsWith("Ministério da ")){
+      let subId = "sub-" + mem.cargo.replace(/\s/g,"_");
+      let subDiv = document.getElementById(subId);
+      if(subDiv) subDiv.appendChild(card);
+    } else {
+      let secId = "sec-" + mem.cargo.replace(/\s/g,"_");
+      let secDiv = document.getElementById(secId);
+      if(secDiv) secDiv.appendChild(card);
+    }
+
+    // Licença
+    if(mem.status && mem.status.includes("[L]")){
+      let p = document.createElement("p");
+      p.textContent = `[L] ${mem.nick} - ${mem.licencaInicio} à ${mem.licencaFim}`;
+      licencasList.appendChild(p);
+    }
+  });
+
+  // Atualiza os contadores
+  const secoes = [
+    {id:"sec-Líder", max:1},
+    {id:"sec-Vice-Líder", max:2},
+    {id:"sec-Supervisor", max:1},
+    {id:"sec-Ministério", max:6},
+    {id:"sec-Graduador", max:8},
+    {id:"sec-Treinador", max:20}
+  ];
+
+  secoes.forEach(sec=>{
+    let div = document.getElementById(sec.id);
+    if(div){
+      let count = div.querySelectorAll(".card").length.toString().padStart(2,"0");
+      let span = div.querySelector("h2 span");
+      if(span) span.textContent = `[${count}/${sec.max.toString().padStart(2,"0")}]`;
+    }
+  });
+});
+
+</script>
+</body>
+</html>
